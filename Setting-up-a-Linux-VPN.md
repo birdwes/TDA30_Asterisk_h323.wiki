@@ -1,5 +1,7 @@
 I used Strongswan
 
+![Block Diagram](https://github.com/birdwes/TDA30_Asterisk_h323/blob/main/assets/BlockDiagram.png)
+
 * [Configuration examples](https://wiki.strongswan.org/projects/strongswan/wiki/UsableExamples)
 
 You will need to generate public/private key pairs for each site: [Setting-up a Simple CA Using the strongSwan PKI Tool](https://wiki.strongswan.org/projects/strongswan/wiki/SimpleCA)
