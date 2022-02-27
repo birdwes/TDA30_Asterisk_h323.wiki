@@ -2,6 +2,8 @@ I used Strongswan
 
 ![Block Diagram](https://github.com/birdwes/TDA30_Asterisk_h323/blob/main/assets/BlockDiagram.png)
 
+You might want to look at this too: [Dummy IP binding adapter in Debian](https://serverfault.com/questions/935152/debian-9-dummy-network-adapter-works-on-local-but-not-remote/935647#935647)
+
 * [Configuration examples](https://wiki.strongswan.org/projects/strongswan/wiki/UsableExamples)
 
 You will need to generate public/private key pairs for each site: [Setting-up a Simple CA Using the strongSwan PKI Tool](https://wiki.strongswan.org/projects/strongswan/wiki/SimpleCA)
