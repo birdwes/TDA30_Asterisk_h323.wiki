@@ -108,3 +108,24 @@ IPGW4 - 3480 card IP configuration at Site 1:
 |	Subnet Mask	|255.255.255.0|
 |	Default Gateway	|100.126.1.1|
 
+## Asterisk IP Settings
+
+The above IP addresses correspond to this in the Asterisk config file `/etc/asterisk/ooh323.conf` on the publicly hosted server.
+
+```
+[general]
+port = 1720
+bindaddr = 100.126.2.1
+
+[TDA30_2]
+type=user
+host=100.126.1.200
+context=sip
+h245Tunneling=no
+
+[TDA30_2_out]
+type=peer
+host=100.126.1.200
+context=sip
+h245Tunneling=no
+```
