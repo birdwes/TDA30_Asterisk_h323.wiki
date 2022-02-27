@@ -6,7 +6,11 @@ You might want to look at this too: [Dummy IP binding adapter in Debian](https:/
 
 * [Configuration examples](https://wiki.strongswan.org/projects/strongswan/wiki/UsableExamples)
 
+## Keys
+
 You will need to generate public/private key pairs for each site: [Setting-up a Simple CA Using the strongSwan PKI Tool](https://wiki.strongswan.org/projects/strongswan/wiki/SimpleCA)
+
+## ipsec.conf
 
 My public server `ipsec.conf` file
 
@@ -60,3 +64,47 @@ conn net-net-ca-cert
       auto=route
 
 ```
+
+## rc.local
+
+I added this to `/etc/rc.local` on the Site 1 server (Raspberry Pi):
+
+```
+# Create virtual LAN adapter
+#
+
+ip tuntap add name tun0 mode tun
+ip link set dev tun0 up
+ip address add 100.126.1.1/25 dev tun0
+ip address add 100.126.1.129/25 dev eth0:1
+route add -net 100.126.2.0/24 gw 100.126.1.1
+
+ipsec restart
+```
+
+This, on the publicly hosted server:
+
+```
+ip tuntap add name tun0 mode tun
+ip link set dev tun0 up
+ip address add 100.126.2.1/32 dev tun0
+route add -net 100.126.1.0/24 gw 100.126.2.1
+
+ipsec restart
+```
+
+The Raspberry Pi has only one ethernet adapter, so the above creates a second subnet on the same LAN segment, which is not routable to the internet at large.
+
+Note that the public server has no bindings at all, to eth0.  It too, has only one ethernet adapter, which is public to the world.
+
+## IPGW4 IP Settings
+
+IPGW4 - 3480 card IP configuration at Site 1:
+
+1.1.1 IP Address Settings
+|Settings||
+|----|----|
+|	IP Address	|100.126.1.200|
+|	Subnet Mask	|255.255.255.0|
+|	Default Gateway	|100.126.1.1|
+
