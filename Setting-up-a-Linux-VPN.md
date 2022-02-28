@@ -129,3 +129,7 @@ host=100.126.1.200
 context=sip
 h245Tunneling=no
 ```
+
+## NAT routers
+
+If your Site 1 LAN is behind a NAT router, you will need to configure your router for ports 500 and 4500.  See [NAT Traversal (NAT-T)](https://wiki.strongswan.org/projects/strongswan/wiki/NATTraversal) .
